@@ -184,8 +184,8 @@
                   "value": "ibm-centos-8-2-minimal-amd64-2"
                 },
                 {
-                  "displayname": "ibm-centos-stream-10-amd64-13",
-                  "value": "ibm-centos-stream-10-amd64-13"
+                  "displayname": "ibm-centos-stream-10-amd64-14",
+                  "value": "ibm-centos-stream-10-amd64-14"
                 },
                 {
                   "displayname": "ibm-centos-stream-8-amd64-1",
@@ -200,8 +200,8 @@
                   "value": "ibm-centos-stream-8-amd64-4"
                 },
                 {
-                  "displayname": "ibm-centos-stream-9-amd64-19",
-                  "value": "ibm-centos-stream-9-amd64-19"
+                  "displayname": "ibm-centos-stream-9-amd64-20",
+                  "value": "ibm-centos-stream-9-amd64-20"
                 },
                 {
                   "displayname": "ibm-debian-10-0-minimal-amd64-1",
@@ -248,12 +248,12 @@
                   "value": "ibm-debian-10-8-minimal-amd64-1"
                 },
                 {
-                  "displayname": "ibm-debian-12-15-minimal-amd64-1",
-                  "value": "ibm-debian-12-15-minimal-amd64-1"
+                  "displayname": "ibm-debian-12-15-minimal-amd64-2",
+                  "value": "ibm-debian-12-15-minimal-amd64-2"
                 },
                 {
-                  "displayname": "ibm-debian-13-7-minimal-amd64-1",
-                  "value": "ibm-debian-13-7-minimal-amd64-1"
+                  "displayname": "ibm-debian-13-7-minimal-amd64-2",
+                  "value": "ibm-debian-13-7-minimal-amd64-2"
                 },
                 {
                   "displayname": "ibm-debian-9-0-64-minimal-for-vsi",
@@ -288,12 +288,12 @@
                   "value": "ibm-fedora-coreos-44-stable-3"
                 },
                 {
-                  "displayname": "ibm-redhat-10-0-minimal-amd64-6",
-                  "value": "ibm-redhat-10-0-minimal-amd64-6"
+                  "displayname": "ibm-redhat-10-0-minimal-amd64-7",
+                  "value": "ibm-redhat-10-0-minimal-amd64-7"
                 },
                 {
-                  "displayname": "ibm-redhat-10-2-minimal-amd64-3",
-                  "value": "ibm-redhat-10-2-minimal-amd64-3"
+                  "displayname": "ibm-redhat-10-2-minimal-amd64-4",
+                  "value": "ibm-redhat-10-2-minimal-amd64-4"
                 },
                 {
                   "displayname": "ibm-redhat-7-6-minimal-amd64-1",
@@ -448,16 +448,16 @@
                   "value": "ibm-ubuntu-18-04-6-minimal-amd64-8"
                 },
                 {
-                  "displayname": "ibm-ubuntu-22-04-5-minimal-amd64-20",
-                  "value": "ibm-ubuntu-22-04-5-minimal-amd64-20"
+                  "displayname": "ibm-ubuntu-22-04-5-minimal-amd64-21",
+                  "value": "ibm-ubuntu-22-04-5-minimal-amd64-21"
                 },
                 {
-                  "displayname": "ibm-ubuntu-24-04-5-minimal-amd64-2",
-                  "value": "ibm-ubuntu-24-04-5-minimal-amd64-2"
+                  "displayname": "ibm-ubuntu-24-04-5-minimal-amd64-3",
+                  "value": "ibm-ubuntu-24-04-5-minimal-amd64-3"
                 },
                 {
-                  "displayname": "ibm-ubuntu-26-04-1-minimal-amd64-2",
-                  "value": "ibm-ubuntu-26-04-1-minimal-amd64-2"
+                  "displayname": "ibm-ubuntu-26-04-1-minimal-amd64-3",
+                  "value": "ibm-ubuntu-26-04-1-minimal-amd64-3"
                 }
               ]
             },
