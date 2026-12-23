@@ -243,7 +243,7 @@ variable "boot_volume_snapshot_crn" {
 }
 
 variable "snapshot_consistency_group_id" {
-  description = "The snapshot consistency group Id. If supplied, the group will be queried for snapshots that are matched with both boot volume and attached (attached are matched based on name suffix). You can override specific snapshot CRNs by setting the appropriate input variables as well."
+  description = "The snapshot consistency group Id. If supplied, the group will be queried for snapshots that are matched with both boot volume and attached (attached are matched based on name suffix). You can override specific snapshot CRNs by setting the appropriate input variables as well. The snapshots are recorded when the group is first used, so the group can be deleted after the VSIs are created. Changing this value to a different group recreates the VSIs and volumes from the snapshots in that group."
   type        = string
   default     = null
 }

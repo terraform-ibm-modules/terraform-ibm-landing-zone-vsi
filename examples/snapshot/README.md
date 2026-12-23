@@ -18,3 +18,5 @@ An end-to-end basic example that will provision the following, using previously 
 - Two additional block storage attached to each VSI
 - Reserved and Floating IPs managed by Terraform for each VSI
 - Boot volume and additional storage volumes will be based on snapshots from consistency group, if ID is supplied
+
+The consistency group is only needed when the volumes are first created from it. It can be deleted afterwards without affecting the VSIs and volumes.
