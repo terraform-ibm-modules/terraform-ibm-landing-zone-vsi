@@ -302,6 +302,12 @@ resource "ibm_is_instance" "vsi" {
       image,
       user_data
     ]
+
+    # Without this check, a group id that does not exist would create VSIs from the image and with empty volumes.
+    precondition {
+      condition     = local.consistency_group_valid
+      error_message = "No snapshots were found for the consistency group ID specified in `snapshot_consistency_group_id`. Verify that the group exists in the same region as the VPC. If the VSIs were already created from this group, and the group was deleted before its snapshots were recorded by this module, set `snapshot_consistency_group_id` to null. If you also use `catalog_offering`, set `boot_volume_snapshot_crn` to the CRN of the snapshot that the boot volume was created from, to prevent the VSIs from being recreated."
+    }
   }
 
   # catalog offering for image, ignored if snapshot

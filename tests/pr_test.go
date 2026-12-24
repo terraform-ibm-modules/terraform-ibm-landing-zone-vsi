@@ -7,6 +7,7 @@ import (
 	"os"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/gruntwork-io/terratest/modules/files"
 	"github.com/gruntwork-io/terratest/modules/logger"
@@ -177,6 +178,67 @@ func TestRunExistingSnapshotGroupExample(t *testing.T) {
 	assert.Nil(t, err, "This should not have errored.")
 	assert.NotNil(t, output, "Expected some output")
 
+}
+
+// Verify that the VSIs and volumes can still be managed after the consistency group they were created from is deleted
+func TestRunDeletedSnapshotGroupExample(t *testing.T) {
+	t.Parallel()
+	acquireTestSlot()
+	defer releaseTestSlot()
+
+	snapshotRegion := "au-syd"
+	prefix := fmt.Sprintf("vsi-cg-%s", strings.ToLower(random.UniqueID()))
+	tempTerraformDir, copyErr := files.CopyTerraformFolderToTemp("./existing-resources/snapshot-group", prefix)
+	require.NoError(t, copyErr, "Failed to copy the snapshot group prerequisite to a temp directory")
+
+	// The VSI, volumes and consistency group that the example is restored from
+	snapshotGroupOptions := terraform.WithDefaultRetryableErrors(t, &terraform.Options{
+		TerraformDir: tempTerraformDir,
+		Vars: map[string]interface{}{
+			"prefix":         prefix,
+			"region":         snapshotRegion,
+			"resource_group": resourceGroup,
+			"resource_tags":  common.GetTagsFromTravis(),
+		},
+		Upgrade: true,
+	})
+	// Retry, because the snapshots might not be deletable while volumes are still being restored from them
+	snapshotGroupOptions.RetryableTerraformErrors[".*[Ss]napshot.*"] = "Snapshot might still be in use by a volume restore"
+	snapshotGroupOptions.MaxRetries = 10
+	snapshotGroupOptions.TimeBetweenRetries = time.Minute
+
+	// Safety net for failures before the hook runs. It is a no-op if the hook already destroyed the resources.
+	defer func() {
+		_, destroyErr := terraform.DestroyContextE(t, context.Background(), snapshotGroupOptions)
+		assert.NoError(t, destroyErr, "Failed to destroy the snapshot group prerequisite")
+	}()
+
+	_, applyErr := terraform.InitAndApplyContextE(t, context.Background(), snapshotGroupOptions)
+	require.NoError(t, applyErr, "Failed to create the snapshot group prerequisite")
+	snapshotGroupId, outputErr := terraform.OutputContextE(t, context.Background(), snapshotGroupOptions, "snapshot_consistency_group_id")
+	require.NoError(t, outputErr, "Failed to get the snapshot group ID")
+
+	options := testhelper.TestOptionsDefaultWithVars(&testhelper.TestOptions{
+		Testing:       t,
+		TerraformDir:  snapshotExampleTerraformDir,
+		Prefix:        "slz-vsi-snap-del",
+		ResourceGroup: resourceGroup,
+		Region:        snapshotRegion,
+		TerraformVars: map[string]interface{}{
+			"access_tags":                   permanentResources["accessTags"],
+			"snapshot_consistency_group_id": snapshotGroupId,
+		},
+	})
+
+	// Delete the group and its snapshots after the apply, so that the consistency check and the destroy run without them
+	options.PostApplyHook = func(_ *testhelper.TestOptions) error {
+		_, destroyErr := terraform.DestroyContextE(t, context.Background(), snapshotGroupOptions)
+		return destroyErr
+	}
+
+	output, err := options.RunTestConsistency()
+	assert.Nil(t, err, "This should not have errored.")
+	assert.NotNil(t, output, "Expected some output")
 }
 
 func verifyVolumeSnapshots(options *testhelper.TestOptions) error {
